@@ -125,7 +125,7 @@ On 300 real and 300 spoof CASIA-FASD test frames, the same checkpoint performs c
 
 *Figure 3. ROC curve on CASIA-FASD test frames (AUC 0.5096). The curve follows the diagonal.*
 
-This is the main finding of the project. The model separates real and spoof images on LCC-FASD (ACER 0.0851) but not on CASIA-FASD (ACER 0.4367): a 35.2-point ACER gap and an AUC indistinguishable from random on this sample. In-domain performance is therefore not evidence of a general liveness detector. The evaluation ran locally on CPU in 16.3 s.
+This is the main finding of the project. The model separates real and spoof images on LCC-FASD (ACER 0.0851) but not on CASIA-FASD (ACER 0.4367): a 35.2-point ACER gap and an AUC indistinguishable from random on this sample. In-domain performance is therefore not evidence of a general liveness detector. The evaluation ran locally on CPU in 4.9 s (`results/cross_dataset.json`).
 
 ### 4.5 Error analysis and Grad-CAM (E4)
 
