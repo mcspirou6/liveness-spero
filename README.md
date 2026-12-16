@@ -20,6 +20,8 @@ Most papers train and test on the same dataset. I wanted to see what happens wit
 
 ## Results
 
+Full technical report (6 pages, PDF): [`report/Liveness_on_a_Budget_Report.pdf`](report/Liveness_on_a_Budget_Report.pdf).
+
 In plain words:
 
 - **LCC-FASD test (same dataset):** ACER **8.51%** (APCER 8.42%, BPCER 8.60%) and AUC 0.9673, on 314 real and 7,266 spoof images. Accuracy is 91.57%, which looks good but is actually lower than always saying "spoof" (95.86%), because 96% of the test set is spoof. That is why I report ACER and AUC.
@@ -92,7 +94,7 @@ pip install -r requirements.txt
 python -m src.run_all --data-root data/LCC_FASD --cross-root data/casia-fasd
 ```
 
-Each stage can also be run alone: `python -m src.train`, `src.evaluate`, `src.cross_dataset`, `src.gradcam`, `src.export`, `src.report` (all take `--help`). The TFLite export needs the separate `litert-torch` package, which I installed in a second Kaggle kernel with the training kernel's output attached. `src.export` writes ONNX and TFLite if the converter is available.
+Each stage can also be run alone: `python -m src.train`, `src.evaluate`, `src.cross_dataset`, `src.gradcam`, `src.export`, `src.report` (all take `--help`). The TFLite export needs the separate `ai-edge-torch` (LiteRT-Torch) converter, which I installed in a second Kaggle kernel (`notebooks/kaggle_export_tflite.ipynb`) with the training kernel's output attached. `src.export` writes ONNX and TFLite if the converter is available.
 
 Everything is written to `results/`: checkpoint, JSON metrics, figures, and a `SUMMARY.md` with the tables.
 
@@ -101,8 +103,9 @@ Everything is written to `results/`: checkpoint, JSON metrics, figures, and a `S
 ```
 configs/     training configs (JSON)
 src/         data loading, metrics, model, training, evaluation, cross-dataset, gradcam, export, report
-notebooks/   kaggle_run_all.ipynb
+notebooks/   kaggle_run_all.ipynb, kaggle_export_tflite.ipynb
 app/         Flutter app for the on-device demo
+report/      technical report (PDF) and its markdown source
 data/        datasets are not in the repo (see data/README.md)
 results/     outputs of the runs (figures and metrics are kept, model files are ignored)
 ```
@@ -125,7 +128,7 @@ results/     outputs of the runs (figures and metrics are kept, model files are 
 - ISO/IEC 30107-3:2017, biometric presentation attack detection
 - Howard et al., Searching for MobileNetV3, ICCV 2019
 - Selvaraju et al., Grad-CAM, ICCV 2017
-- Yu et al., Deep Learning for Face Anti-Spoofing: A Survey, IEEE TPAMI 2023
+- Yu et al., Deep Learning for Face Anti-Spoofing: A Survey, IEEE TPAMI, 2022, doi:10.1109/TPAMI.2022.3215850
 
 ## License
 
