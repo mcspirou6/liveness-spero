@@ -55,15 +55,18 @@ def main():
 
     tflite_path = out_dir / "model.tflite"
     try:
-        import ai_edge_torch
+        try:
+            import ai_edge_torch as edge_lib
+        except ImportError:
+            import litert_torch as edge_lib
 
-        edge = ai_edge_torch.convert(model, (dummy,))
+        edge = edge_lib.convert(model, (dummy,))
         edge.export(str(tflite_path))
         status["tflite"] = {"ok": True, "path": tflite_path.name, "size_mb": _size_mb(tflite_path)}
         print(f"[export] TFLite ok: {tflite_path} ({status['tflite']['size_mb']} MB)")
     except Exception as exc:
         status["tflite"] = {"ok": False, "error": f"{type(exc).__name__}: {exc}",
-                            "hint": "pip install ai-edge-torch (needs internet). ONNX is still available."}
+                            "hint": "pip install ai-edge-torch (or litert-torch) in a separate environment. ONNX is still available."}
         print(f"[export] TFLite failed: {exc}")
 
     save_json(status, out_dir / "export_status.json")
