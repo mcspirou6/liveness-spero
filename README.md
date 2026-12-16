@@ -98,11 +98,22 @@ Each stage can also be run alone: `python -m src.train`, `src.evaluate`, `src.cr
 
 Everything is written to `results/`: checkpoint, JSON metrics, figures, and a `SUMMARY.md` with the tables.
 
+### Test one image
+
+With `results/best.pt` present (it is ignored by git and produced by training):
+
+```bash
+python -m src.predict --image path/to/photo.jpg
+# path/to/photo.jpg: p(spoof)=0.0740 -> REAL
+```
+
+`--image` accepts several paths; `--json` prints machine-readable output. This is a smoke test, not a product: frame or crop the face as in the training data (no face detector), and the model is close to chance on CASIA-FASD, so one good-looking result on a photo proves nothing about generalisation.
+
 ## Folders
 
 ```
 configs/     training configs (JSON)
-src/         data loading, metrics, model, training, evaluation, cross-dataset, gradcam, export, report
+src/         data loading, prediction, metrics, model, training, evaluation, cross-dataset, gradcam, export, report
 notebooks/   kaggle_run_all.ipynb, kaggle_export_tflite.ipynb
 app/         Flutter app for the on-device demo
 report/      technical report (PDF) and its markdown source
