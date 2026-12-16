@@ -1,0 +1,25 @@
+{
+  "status": "ok",
+  "arch": "mobilenet_v3_small",
+  "img_size": 128,
+  "input_shape_nchw": [
+    1,
+    3,
+    128,
+    128
+  ],
+  "classes": [
+    "real",
+    "spoof"
+  ],
+  "onnx": {
+    "ok": true,
+    "path": "model.onnx",
+    "size_mb": 5.81
+  },
+  "tflite": {
+    "ok": true,
+    "path": "model.tflite",
+    "size_mb": 5.9
+  }
+}

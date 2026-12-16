@@ -1,0 +1,39 @@
+{
+  "status": "ok",
+  "arch": "mobilenet_v3_small",
+  "params": 1519906,
+  "pretrained": true,
+  "best_epoch": 8,
+  "best_val_acer": 0.0771,
+  "best_val_loss": 0.6413,
+  "epochs_run": 12,
+  "train_counts": {
+    "real": 1223,
+    "spoof": 7076
+  },
+  "dev_counts": {
+    "real": 405,
+    "spoof": 2543
+  },
+  "total_seconds": 1855.8,
+  "config": {
+    "arch": "mobilenet_v3_small",
+    "img_size": 128,
+    "epochs": 12,
+    "batch_size": 64,
+    "lr": 0.0003,
+    "weight_decay": 0.0001,
+    "label_smoothing": 0.1,
+    "patience": 4,
+    "class_weights": true,
+    "pretrained": true,
+    "seed": 42
+  },
+  "env": {
+    "timestamp": "2026-12-16T12:13:05Z",
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "cuda": true,
+    "gpu": "Tesla T4"
+  }
+}

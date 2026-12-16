@@ -1,0 +1,53 @@
+{
+  "stages": {
+    "train": {
+      "ok": true,
+      "returncode": 0,
+      "seconds": 1868.0,
+      "finished": "2026-12-16T12:13:10Z"
+    },
+    "evaluate": {
+      "ok": true,
+      "returncode": 0,
+      "seconds": 373.1,
+      "finished": "2026-12-16T12:19:23Z"
+    },
+    "robustness": {
+      "ok": true,
+      "returncode": 0,
+      "seconds": 797.0,
+      "finished": "2026-12-16T12:32:40Z"
+    },
+    "cross": {
+      "ok": true,
+      "returncode": 0,
+      "seconds": 3.7,
+      "finished": "2026-12-16T12:32:44Z"
+    },
+    "gradcam": {
+      "ok": true,
+      "returncode": 0,
+      "seconds": 16.2,
+      "finished": "2026-12-16T12:33:00Z"
+    },
+    "export": {
+      "ok": true,
+      "returncode": 0,
+      "seconds": 4.6,
+      "finished": "2026-12-16T12:33:04Z"
+    },
+    "report": {
+      "ok": true,
+      "returncode": 0,
+      "seconds": 2.1,
+      "finished": "2026-12-16T12:33:07Z"
+    }
+  },
+  "env": {
+    "timestamp": "2026-12-16T11:42:02Z",
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "cuda": true,
+    "gpu": "Tesla T4"
+  }
+}

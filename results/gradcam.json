@@ -1,0 +1,33 @@
+{
+  "status": "ok",
+  "items": [
+    {
+      "path": "real_296.png",
+      "true": "real",
+      "pred": "spoof",
+      "p_spoof": 0.7925,
+      "error": true
+    },
+    {
+      "path": "real_298.png",
+      "true": "real",
+      "pred": "spoof",
+      "p_spoof": 0.7643,
+      "error": true
+    },
+    {
+      "path": "spoof_1000.png",
+      "true": "spoof",
+      "pred": "spoof",
+      "p_spoof": 0.747,
+      "error": false
+    },
+    {
+      "path": "spoof_1001.png",
+      "true": "spoof",
+      "pred": "spoof",
+      "p_spoof": 0.7478,
+      "error": false
+    }
+  ]
+}

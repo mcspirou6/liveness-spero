@@ -1,0 +1,430 @@
+{
+  "train_summary": {
+    "status": "ok",
+    "arch": "mobilenet_v3_small",
+    "params": 1519906,
+    "pretrained": true,
+    "best_epoch": 8,
+    "best_val_acer": 0.0771,
+    "best_val_loss": 0.6413,
+    "epochs_run": 12,
+    "train_counts": {
+      "real": 1223,
+      "spoof": 7076
+    },
+    "dev_counts": {
+      "real": 405,
+      "spoof": 2543
+    },
+    "total_seconds": 1855.8,
+    "config": {
+      "arch": "mobilenet_v3_small",
+      "img_size": 128,
+      "epochs": 12,
+      "batch_size": 64,
+      "lr": 0.0003,
+      "weight_decay": 0.0001,
+      "label_smoothing": 0.1,
+      "patience": 4,
+      "class_weights": true,
+      "pretrained": true,
+      "seed": 42
+    },
+    "env": {
+      "timestamp": "2026-12-16T12:13:05Z",
+      "python": "3.13.16",
+      "torch": "2.11.0+cu130",
+      "cuda": true,
+      "gpu": "Tesla T4"
+    }
+  },
+  "test_metrics": {
+    "status": "ok",
+    "dataset": "LCC-FASD evaluation",
+    "split": "test",
+    "arch": "mobilenet_v3_small",
+    "params": 1519906,
+    "epoch": 8,
+    "val_metrics": {
+      "threshold": 0.5,
+      "acer": 0.0771,
+      "apcer": 0.0578,
+      "bpcer": 0.0963,
+      "eer": 0.084,
+      "auc": 0.9659,
+      "accuracy": 0.9369,
+      "confusion": {
+        "tn": 366,
+        "fp": 39,
+        "fn": 147,
+        "tp": 2396
+      },
+      "n_real": 405,
+      "n_spoof": 2543
+    },
+    "metrics": {
+      "threshold": 0.5,
+      "acer": 0.0851,
+      "apcer": 0.0842,
+      "bpcer": 0.086,
+      "eer": 0.086,
+      "auc": 0.9673,
+      "accuracy": 0.9157,
+      "confusion": {
+        "tn": 287,
+        "fp": 27,
+        "fn": 612,
+        "tp": 6654
+      },
+      "n_real": 314,
+      "n_spoof": 7266
+    },
+    "seconds": 365.6
+  },
+  "robustness": {
+    "status": "ok",
+    "dataset": "LCC-FASD test",
+    "arch": "mobilenet_v3_small",
+    "n_real": 314,
+    "n_spoof": 7266,
+    "conditions": [
+      {
+        "condition": "clean",
+        "acer": 0.0851,
+        "apcer": 0.0842,
+        "bpcer": 0.086,
+        "auc": 0.9673,
+        "eer": 0.086,
+        "seconds": 61.6
+      },
+      {
+        "condition": "jpeg_q90",
+        "acer": 0.0917,
+        "apcer": 0.0815,
+        "bpcer": 0.1019,
+        "auc": 0.9661,
+        "eer": 0.0888,
+        "seconds": 78.2
+      },
+      {
+        "condition": "jpeg_q70",
+        "acer": 0.0972,
+        "apcer": 0.0734,
+        "bpcer": 0.121,
+        "auc": 0.9607,
+        "eer": 0.0911,
+        "seconds": 75.7
+      },
+      {
+        "condition": "jpeg_q50",
+        "acer": 0.1057,
+        "apcer": 0.0648,
+        "bpcer": 0.1465,
+        "auc": 0.953,
+        "eer": 0.0955,
+        "seconds": 75.1
+      },
+      {
+        "condition": "jpeg_q30",
+        "acer": 0.1236,
+        "apcer": 0.0562,
+        "bpcer": 0.1911,
+        "auc": 0.9446,
+        "eer": 0.1146,
+        "seconds": 74.1
+      },
+      {
+        "condition": "down2",
+        "acer": 0.0858,
+        "apcer": 0.076,
+        "bpcer": 0.0955,
+        "auc": 0.9652,
+        "eer": 0.0824,
+        "seconds": 103.3
+      },
+      {
+        "condition": "down4",
+        "acer": 0.1061,
+        "apcer": 0.053,
+        "bpcer": 0.1592,
+        "auc": 0.9585,
+        "eer": 0.0924,
+        "seconds": 95.1
+      },
+      {
+        "condition": "whatsapp",
+        "acer": 0.1156,
+        "apcer": 0.0625,
+        "bpcer": 0.1688,
+        "auc": 0.9494,
+        "eer": 0.1035,
+        "seconds": 109.4
+      },
+      {
+        "condition": "blur",
+        "acer": 0.1064,
+        "apcer": 0.0504,
+        "bpcer": 0.1624,
+        "auc": 0.9573,
+        "eer": 0.0879,
+        "seconds": 117.1
+      }
+    ]
+  },
+  "cross_dataset": {
+    "status": "ok",
+    "root": "data/casia-fasd",
+    "split": "auto",
+    "n_real": 300,
+    "n_spoof": 300,
+    "n_videos": 0,
+    "max_per_class": 300,
+    "video_sampling": "none",
+    "top_dirs": {
+      "live": 300,
+      "spoof": 300
+    },
+    "metrics": {
+      "threshold": 0.5,
+      "acer": 0.4367,
+      "apcer": 0.5733,
+      "bpcer": 0.3,
+      "eer": 0.4967,
+      "auc": 0.5096,
+      "accuracy": 0.5633,
+      "confusion": {
+        "tn": 210,
+        "fp": 90,
+        "fn": 172,
+        "tp": 128
+      },
+      "n_real": 300,
+      "n_spoof": 300
+    },
+    "seconds": 4.9
+  },
+  "gradcam": {
+    "status": "ok",
+    "items": [
+      {
+        "path": "real_296.png",
+        "true": "real",
+        "pred": "spoof",
+        "p_spoof": 0.7925,
+        "error": true
+      },
+      {
+        "path": "real_298.png",
+        "true": "real",
+        "pred": "spoof",
+        "p_spoof": 0.7643,
+        "error": true
+      },
+      {
+        "path": "spoof_1000.png",
+        "true": "spoof",
+        "pred": "spoof",
+        "p_spoof": 0.747,
+        "error": false
+      },
+      {
+        "path": "spoof_1001.png",
+        "true": "spoof",
+        "pred": "spoof",
+        "p_spoof": 0.7478,
+        "error": false
+      }
+    ]
+  },
+  "error_analysis": {
+    "status": "ok",
+    "scanned": 400,
+    "errors_found": 29,
+    "error_rate_on_scan": 0.0725,
+    "top_errors": [
+      {
+        "index": 219,
+        "label": 0,
+        "pred": 1,
+        "score": 0.7925,
+        "path": "real_296.png"
+      },
+      {
+        "index": 221,
+        "label": 0,
+        "pred": 1,
+        "score": 0.7643,
+        "path": "real_298.png"
+      },
+      {
+        "index": 44,
+        "label": 0,
+        "pred": 1,
+        "score": 0.7642,
+        "path": "real_138.png"
+      },
+      {
+        "index": 220,
+        "label": 0,
+        "pred": 1,
+        "score": 0.7583,
+        "path": "real_297.png"
+      },
+      {
+        "index": 120,
+        "label": 0,
+        "pred": 1,
+        "score": 0.7513,
+        "path": "real_206.png"
+      },
+      {
+        "index": 218,
+        "label": 0,
+        "pred": 1,
+        "score": 0.749,
+        "path": "real_295.png"
+      },
+      {
+        "index": 189,
+        "label": 0,
+        "pred": 1,
+        "score": 0.7463,
+        "path": "real_269.png"
+      },
+      {
+        "index": 222,
+        "label": 0,
+        "pred": 1,
+        "score": 0.7461,
+        "path": "real_299.png"
+      },
+      {
+        "index": 232,
+        "label": 0,
+        "pred": 1,
+        "score": 0.7456,
+        "path": "real_307.png"
+      },
+      {
+        "index": 280,
+        "label": 0,
+        "pred": 1,
+        "score": 0.7398,
+        "path": "real_69.png"
+      },
+      {
+        "index": 12,
+        "label": 0,
+        "pred": 1,
+        "score": 0.7082,
+        "path": "real_109.png"
+      },
+      {
+        "index": 143,
+        "label": 0,
+        "pred": 1,
+        "score": 0.7066,
+        "path": "real_227.png"
+      },
+      {
+        "index": 42,
+        "label": 0,
+        "pred": 1,
+        "score": 0.6797,
+        "path": "real_136.png"
+      },
+      {
+        "index": 82,
+        "label": 0,
+        "pred": 1,
+        "score": 0.6745,
+        "path": "real_172.png"
+      },
+      {
+        "index": 60,
+        "label": 0,
+        "pred": 1,
+        "score": 0.665,
+        "path": "real_152.png"
+      }
+    ]
+  },
+  "export_status": {
+    "status": "ok",
+    "arch": "mobilenet_v3_small",
+    "img_size": 128,
+    "input_shape_nchw": [
+      1,
+      3,
+      128,
+      128
+    ],
+    "classes": [
+      "real",
+      "spoof"
+    ],
+    "onnx": {
+      "ok": true,
+      "path": "model.onnx",
+      "size_mb": 5.81
+    },
+    "tflite": {
+      "ok": true,
+      "path": "model.tflite",
+      "size_mb": 5.9
+    }
+  },
+  "run_report": {
+    "stages": {
+      "train": {
+        "ok": true,
+        "returncode": 0,
+        "seconds": 1868.0,
+        "finished": "2026-12-16T12:13:10Z"
+      },
+      "evaluate": {
+        "ok": true,
+        "returncode": 0,
+        "seconds": 373.1,
+        "finished": "2026-12-16T12:19:23Z"
+      },
+      "robustness": {
+        "ok": true,
+        "returncode": 0,
+        "seconds": 797.0,
+        "finished": "2026-12-16T12:32:40Z"
+      },
+      "cross": {
+        "ok": true,
+        "returncode": 0,
+        "seconds": 3.7,
+        "finished": "2026-12-16T12:32:44Z"
+      },
+      "gradcam": {
+        "ok": true,
+        "returncode": 0,
+        "seconds": 16.2,
+        "finished": "2026-12-16T12:33:00Z"
+      },
+      "export": {
+        "ok": true,
+        "returncode": 0,
+        "seconds": 4.6,
+        "finished": "2026-12-16T12:33:04Z"
+      },
+      "report": {
+        "ok": true,
+        "returncode": 0,
+        "seconds": 2.1,
+        "finished": "2026-12-16T12:33:07Z"
+      }
+    },
+    "env": {
+      "timestamp": "2026-12-16T11:42:02Z",
+      "python": "3.13.16",
+      "torch": "2.11.0+cu130",
+      "cuda": true,
+      "gpu": "Tesla T4"
+    }
+  }
+}

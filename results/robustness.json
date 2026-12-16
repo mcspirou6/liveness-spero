@@ -1,0 +1,90 @@
+{
+  "status": "ok",
+  "dataset": "LCC-FASD test",
+  "arch": "mobilenet_v3_small",
+  "n_real": 314,
+  "n_spoof": 7266,
+  "conditions": [
+    {
+      "condition": "clean",
+      "acer": 0.0851,
+      "apcer": 0.0842,
+      "bpcer": 0.086,
+      "auc": 0.9673,
+      "eer": 0.086,
+      "seconds": 61.6
+    },
+    {
+      "condition": "jpeg_q90",
+      "acer": 0.0917,
+      "apcer": 0.0815,
+      "bpcer": 0.1019,
+      "auc": 0.9661,
+      "eer": 0.0888,
+      "seconds": 78.2
+    },
+    {
+      "condition": "jpeg_q70",
+      "acer": 0.0972,
+      "apcer": 0.0734,
+      "bpcer": 0.121,
+      "auc": 0.9607,
+      "eer": 0.0911,
+      "seconds": 75.7
+    },
+    {
+      "condition": "jpeg_q50",
+      "acer": 0.1057,
+      "apcer": 0.0648,
+      "bpcer": 0.1465,
+      "auc": 0.953,
+      "eer": 0.0955,
+      "seconds": 75.1
+    },
+    {
+      "condition": "jpeg_q30",
+      "acer": 0.1236,
+      "apcer": 0.0562,
+      "bpcer": 0.1911,
+      "auc": 0.9446,
+      "eer": 0.1146,
+      "seconds": 74.1
+    },
+    {
+      "condition": "down2",
+      "acer": 0.0858,
+      "apcer": 0.076,
+      "bpcer": 0.0955,
+      "auc": 0.9652,
+      "eer": 0.0824,
+      "seconds": 103.3
+    },
+    {
+      "condition": "down4",
+      "acer": 0.1061,
+      "apcer": 0.053,
+      "bpcer": 0.1592,
+      "auc": 0.9585,
+      "eer": 0.0924,
+      "seconds": 95.1
+    },
+    {
+      "condition": "whatsapp",
+      "acer": 0.1156,
+      "apcer": 0.0625,
+      "bpcer": 0.1688,
+      "auc": 0.9494,
+      "eer": 0.1035,
+      "seconds": 109.4
+    },
+    {
+      "condition": "blur",
+      "acer": 0.1064,
+      "apcer": 0.0504,
+      "bpcer": 0.1624,
+      "auc": 0.9573,
+      "eer": 0.0879,
+      "seconds": 117.1
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "arch": "mobilenet_v3_small",
+  "img_size": 128,
+  "classes": [
+    "real",
+    "spoof"
+  ],
+  "normalization": {
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "output": "logits [real, spoof]; apply softmax",
+  "tflite_layout": "ai-edge-torch exports NHWC [1, img_size, img_size, 3] by default; check tensor shape in the app",
+  "onnx_layout": "NCHW [1, 3, img_size, img_size]"
+}

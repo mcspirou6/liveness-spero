@@ -1,0 +1,43 @@
+{
+  "status": "ok",
+  "dataset": "LCC-FASD evaluation",
+  "split": "test",
+  "arch": "mobilenet_v3_small",
+  "params": 1519906,
+  "epoch": 8,
+  "val_metrics": {
+    "threshold": 0.5,
+    "acer": 0.0771,
+    "apcer": 0.0578,
+    "bpcer": 0.0963,
+    "eer": 0.084,
+    "auc": 0.9659,
+    "accuracy": 0.9369,
+    "confusion": {
+      "tn": 366,
+      "fp": 39,
+      "fn": 147,
+      "tp": 2396
+    },
+    "n_real": 405,
+    "n_spoof": 2543
+  },
+  "metrics": {
+    "threshold": 0.5,
+    "acer": 0.0851,
+    "apcer": 0.0842,
+    "bpcer": 0.086,
+    "eer": 0.086,
+    "auc": 0.9673,
+    "accuracy": 0.9157,
+    "confusion": {
+      "tn": 287,
+      "fp": 27,
+      "fn": 612,
+      "tp": 6654
+    },
+    "n_real": 314,
+    "n_spoof": 7266
+  },
+  "seconds": 365.6
+}

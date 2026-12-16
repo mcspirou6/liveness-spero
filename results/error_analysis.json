@@ -1,0 +1,113 @@
+{
+  "status": "ok",
+  "scanned": 400,
+  "errors_found": 29,
+  "error_rate_on_scan": 0.0725,
+  "top_errors": [
+    {
+      "index": 219,
+      "label": 0,
+      "pred": 1,
+      "score": 0.7925,
+      "path": "real_296.png"
+    },
+    {
+      "index": 221,
+      "label": 0,
+      "pred": 1,
+      "score": 0.7643,
+      "path": "real_298.png"
+    },
+    {
+      "index": 44,
+      "label": 0,
+      "pred": 1,
+      "score": 0.7642,
+      "path": "real_138.png"
+    },
+    {
+      "index": 220,
+      "label": 0,
+      "pred": 1,
+      "score": 0.7583,
+      "path": "real_297.png"
+    },
+    {
+      "index": 120,
+      "label": 0,
+      "pred": 1,
+      "score": 0.7513,
+      "path": "real_206.png"
+    },
+    {
+      "index": 218,
+      "label": 0,
+      "pred": 1,
+      "score": 0.749,
+      "path": "real_295.png"
+    },
+    {
+      "index": 189,
+      "label": 0,
+      "pred": 1,
+      "score": 0.7463,
+      "path": "real_269.png"
+    },
+    {
+      "index": 222,
+      "label": 0,
+      "pred": 1,
+      "score": 0.7461,
+      "path": "real_299.png"
+    },
+    {
+      "index": 232,
+      "label": 0,
+      "pred": 1,
+      "score": 0.7456,
+      "path": "real_307.png"
+    },
+    {
+      "index": 280,
+      "label": 0,
+      "pred": 1,
+      "score": 0.7398,
+      "path": "real_69.png"
+    },
+    {
+      "index": 12,
+      "label": 0,
+      "pred": 1,
+      "score": 0.7082,
+      "path": "real_109.png"
+    },
+    {
+      "index": 143,
+      "label": 0,
+      "pred": 1,
+      "score": 0.7066,
+      "path": "real_227.png"
+    },
+    {
+      "index": 42,
+      "label": 0,
+      "pred": 1,
+      "score": 0.6797,
+      "path": "real_136.png"
+    },
+    {
+      "index": 82,
+      "label": 0,
+      "pred": 1,
+      "score": 0.6745,
+      "path": "real_172.png"
+    },
+    {
+      "index": 60,
+      "label": 0,
+      "pred": 1,
+      "score": 0.665,
+      "path": "real_152.png"
+    }
+  ]
+}
