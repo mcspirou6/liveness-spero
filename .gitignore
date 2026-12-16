@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+data/*
+!data/README.md
+results_smoke/
+*.pt
+*.onnx
+*.tflite
+.DS_Store
