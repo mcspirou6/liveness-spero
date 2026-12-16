@@ -56,9 +56,9 @@ def main():
     tflite_path = out_dir / "model.tflite"
     try:
         try:
-            import ai_edge_torch as edge_lib
-        except ImportError:
             import litert_torch as edge_lib
+        except ImportError:
+            import ai_edge_torch as edge_lib
 
         edge = edge_lib.convert(model, (dummy,))
         edge.export(str(tflite_path))
