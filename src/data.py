@@ -385,8 +385,45 @@ class GenericFaceDataset(Dataset):
         }
 
 
+def _mounted_dataset_dirs(search: Path) -> list[Path]:
+    """Candidate dataset folders under a Kaggle input mount or a plain data folder.
+
+    Kaggle mounts attached datasets as:
+      /kaggle/input/datasets/<owner>/<slug>/...   (current layout)
+      /kaggle/input/<owner>/<slug>/...            (older layout)
+    A local data/ folder just has <slug>/ directly inside it.
+    """
+    candidates: list[Path] = []
+
+    def add(p: Path) -> None:
+        if p.is_dir() and p not in candidates:
+            candidates.append(p)
+
+    is_kaggle_input = search.name == "input" and search.parent.name == "kaggle"
+    holders: list[Path] = []
+    if is_kaggle_input:
+        if (search / "datasets").is_dir():
+            holders.append(search / "datasets")
+        holders.append(search)
+    for holder in holders:
+        for owner in sorted(p for p in holder.iterdir() if p.is_dir()):
+            if owner.name == "datasets":
+                continue
+            subdirs = sorted(p for p in owner.iterdir() if p.is_dir())
+            for slug in subdirs:
+                add(slug)
+            if not subdirs:
+                add(owner)
+    if not is_kaggle_input:
+        for child in sorted(p for p in search.iterdir() if p.is_dir()):
+            add(child)
+            for sub in sorted(p for p in child.iterdir() if p.is_dir()):
+                add(sub)
+    return candidates
+
+
 def find_cross_dataset_dirs(search_dir: str | os.PathLike, exclude: list[str | os.PathLike]) -> list[dict]:
-    """List top-level folders under search_dir that look like a labelled real/spoof dataset."""
+    """List folders under search_dir that look like a labelled real/spoof dataset."""
     search = Path(search_dir)
     if not search.exists():
         return []
@@ -398,15 +435,14 @@ def find_cross_dataset_dirs(search_dir: str | os.PathLike, exclude: list[str | o
             exclude_resolved.append(Path(e).resolve())
         except OSError:
             pass
+
+    def is_excluded(p: Path) -> bool:
+        cr = p.resolve()
+        return any(cr == ex or _is_within(cr, ex) or _is_within(ex, cr) for ex in exclude_resolved)
+
     found = []
-    for child in sorted(p for p in search.iterdir() if p.is_dir()):
-        cr = child.resolve()
-        skip = False
-        for ex in exclude_resolved:
-            if cr == ex or _is_within(cr, ex) or _is_within(ex, cr):
-                skip = True
-                break
-        if skip:
+    for child in _mounted_dataset_dirs(search):
+        if is_excluded(child):
             continue
         items = discover_generic(child, split="auto", max_per_class=200, seed=0)
         n_real = sum(1 for _, y, _ in items if y == 0)
